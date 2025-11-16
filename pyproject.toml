@@ -1,0 +1,61 @@
+[project]
+name = "playwright-framework"
+version = "1.0.0"
+description = "Scalable web UI automation test framework with multi-browser support"
+requires-python = ">=3.10"
+dependencies = [
+    "playwright>=1.40.0",
+    "pytest>=7.4.0",
+    "pytest-playwright>=0.4.0",
+    "pytest-html>=4.1.0",
+    "pytest-xdist>=3.5.0",
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+    "httpx>=0.25.0",
+    "jsonschema>=4.20.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest-cov>=4.1.0",
+    "black>=23.11.0",
+    "ruff>=0.1.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["config", "pages", "utils", "tests"]
+
+# Pytest configuration is now in pytest.ini
+# pytest.ini takes precedence over this section if it exists
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "-v",
+    "--strict-markers",
+    "--html=reports/report.html",
+    "--self-contained-html",
+]
+markers = [
+    "browser: mark test to run on specific browser",
+    "smoke: mark test as smoke test",
+    "regression: mark test as regression test",
+    "api: mark test as API test",
+    "ui: mark test as UI test",
+]
+
+[tool.black]
+line-length = 100
+target-version = ['py310']
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+

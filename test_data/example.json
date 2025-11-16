@@ -1,0 +1,27 @@
+{
+  "users": {
+    "admin": {
+      "username": "admin",
+      "password": "admin123",
+      "email": "admin@example.com"
+    },
+    "regular": {
+      "username": "user",
+      "password": "user123",
+      "email": "user@example.com"
+    }
+  },
+  "test_data": {
+    "search_queries": [
+      "test query 1",
+      "test query 2",
+      "test query 3"
+    ],
+    "form_data": {
+      "name": "Test User",
+      "company": "Test Company",
+      "phone": "123-456-7890"
+    }
+  }
+}
+
