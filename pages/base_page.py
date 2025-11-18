@@ -1,4 +1,5 @@
 """Base page class for Page Object Model pattern."""
+from abc import ABC, abstractmethod
 from typing import Optional
 
 from playwright.sync_api import Page
@@ -10,7 +11,7 @@ from utils.logger_utils import setup_logger
 logger = setup_logger()
 
 
-class BasePage:
+class BasePage(ABC):
     """Base page class that all page objects should inherit from."""
 
     def __init__(self, page: Page):

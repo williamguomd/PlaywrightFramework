@@ -1,6 +1,6 @@
 """Base test classes for test organization and common initialization."""
 import logging
-from abc import ABC
+from abc import ABC, abstractmethod
 from typing import Optional
 
 import pytest
@@ -13,7 +13,11 @@ logger = setup_logger()
 
 
 class BaseTest(ABC):
-    """Base test class with common test initialization and utilities."""
+    """Base test class with common test initialization and utilities.
+    
+    This is the minimal base class with only common functionality.
+    Use PageTest for UI tests or RestAPITest for API tests.
+    """
 
     @pytest.fixture(autouse=True)
     def setup_test(self, request):
@@ -42,18 +46,6 @@ class BaseTest(ABC):
             step: Description of the test step
         """
         logger.info(f"Test Step: {step}")
-
-    def take_screenshot(self, filename: Optional[str] = None, full_page: bool = False) -> str:
-        """Take a screenshot (to be implemented by subclasses).
-
-        Args:
-            filename: Optional filename for screenshot
-            full_page: Whether to capture full page
-
-        Returns:
-            Path to screenshot file
-        """
-        raise NotImplementedError("Subclasses must implement take_screenshot")
 
     def get_test_data(self, file_path: str, key: Optional[str] = None):
         """Load test data from file.
